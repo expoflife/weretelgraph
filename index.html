@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Telegraph — Bay Area Rock Band</title>
+<meta name="description" content="We're Telegraph — a Bay Area rock band bringing loud guitars, familiar songs, and good energy. Book us for parties and live events.">
+<meta name="theme-color" content="#0d0a0b">
+<meta property="og:title" content="Telegraph — Bay Area Rock Band">
+<meta property="og:description" content="Loud guitars, familiar songs, and good energy. Between happy and punk.">
+<meta property="og:image" content="assets/logo.png">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0d0a0b; --ink:#171113; --burgundy:#6e2639; --wine:#3f1530;
+  --cream:#f3e3cc; --peach:#f0c9a0; --orange:#e98a3c; --rust:#c4552b; --plum:#4a1a3f;
+  --muted:#b9a593;
+  --sunset:linear-gradient(180deg,#f3d6b5 0%,#e9a466 30%,#b8504c 62%,#6e2639 82%,#3b1240 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+.hero>div{width:100%;max-width:680px}
+body{background:var(--black);color:var(--cream);font-family:Archivo,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+
+/* film grain */
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:100;opacity:.11;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+  padding:calc(env(safe-area-inset-top) + 12px) 20px 12px;transition:background .3s,backdrop-filter .3s}
+nav.scrolled{background:rgba(13,10,11,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(243,227,204,.08)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Anton;letter-spacing:.08em;font-size:1.05rem;text-transform:uppercase}
+.brand img{width:34px;height:34px;border-radius:50%}
+.nav-links{display:flex;gap:22px;align-items:center;list-style:none}
+.nav-links a{text-decoration:none;font-family:"Space Mono",monospace;font-size:.78rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);transition:color .2s}
+.nav-links a:hover{color:var(--cream)}
+.btn{display:inline-block;font-family:Anton;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;
+  background:var(--orange);color:var(--black);padding:14px 30px;border:2px solid var(--orange);border-radius:3px;font-size:1.05rem;
+  transition:transform .2s,background .2s,color .2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px) rotate(-1deg);background:var(--cream);border-color:var(--cream)}
+.btn.ghost{background:transparent;color:var(--cream);border-color:rgba(243,227,204,.4)}
+.btn.ghost:hover{background:var(--cream);color:var(--black)}
+.btn.sm{padding:8px 16px;font-size:.85rem}
+.nav-links .btn{color:var(--black)}
+.menu-toggle{display:none;background:none;border:0;color:var(--cream);font-family:"Space Mono";font-size:.8rem;letter-spacing:.15em;cursor:pointer}
+
+/* hero */
+.hero{min-height:100svh;position:relative;display:grid;place-items:center;text-align:center;padding:110px 20px 70px;overflow:hidden;
+  background:radial-gradient(ellipse 90% 60% at 50% 38%,rgba(233,138,60,.28),transparent 70%),
+             radial-gradient(ellipse 80% 50% at 50% 100%,rgba(110,38,57,.55),transparent 70%),var(--black)}
+.hero-logo{width:min(74vw,340px);border-radius:50%;margin:0 auto 26px;
+  box-shadow:0 0 0 1px rgba(243,227,204,.12),0 30px 90px -10px rgba(233,138,60,.45);animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.eyebrow{font-family:"Space Mono",monospace;font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--peach)}
+.hero h1{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(2.6rem,10vw,5.6rem);line-height:.95;margin:.25em 0 .2em;letter-spacing:.01em}
+.hero h1 em{font-style:normal;background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:520px;margin:0 auto 30px;color:var(--muted);font-size:1.08rem}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.morse{display:flex;flex-wrap:nowrap;max-width:100%;gap:7px;justify-content:center;align-items:center;margin:34px auto 0;opacity:.75}
+.morse i{display:block;height:7px;background:var(--orange);border-radius:4px}
+.morse i.d{width:7px}.morse i.l{width:22px}.morse i.s{width:14px;background:none}
+.scroll-cue{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-family:"Space Mono";font-size:.7rem;letter-spacing:.25em;color:var(--muted);animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* marquee */
+.marquee{background:var(--orange);color:var(--black);overflow:hidden;white-space:nowrap;border-block:2px solid var(--black);transform:rotate(-1.5deg);margin:-14px -10px 0;position:relative;z-index:2}
+.marquee div{display:inline-block;padding:12px 0;font-family:Anton;font-size:1.35rem;text-transform:uppercase;letter-spacing:.06em;animation:scroll 28s linear infinite}
+.marquee span{margin:0 22px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:100px 22px;position:relative}
+.wrap{max-width:1060px;margin:0 auto}
+.label{font-family:"Space Mono",monospace;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--orange);display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.label::before{content:"";width:26px;height:2px;background:currentColor}
+h2{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(2.3rem,7vw,4.4rem);line-height:.95;margin-bottom:24px}
+
+/* about */
+#about{background:linear-gradient(180deg,var(--black),var(--ink))}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.about-grid p{color:var(--muted);font-size:1.08rem;margin-bottom:16px}
+.about-grid p strong{color:var(--cream)}
+.vibe{display:inline-flex;align-items:center;gap:10px;margin-top:8px;font-family:"Space Mono";font-size:.85rem;text-transform:uppercase;letter-spacing:.12em}
+.vibe-bar{width:160px;height:8px;border-radius:5px;background:linear-gradient(90deg,var(--peach),var(--orange),var(--rust),var(--plum));position:relative}
+.vibe-bar::after{content:"";position:absolute;top:50%;left:55%;width:16px;height:16px;border-radius:50%;background:var(--cream);transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--black)}
+.lineup{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.member{background:rgba(243,227,204,.04);border:1px solid rgba(243,227,204,.1);border-radius:6px;padding:20px 18px;transition:transform .25s,border-color .25s}
+.member:hover{transform:translateY(-3px);border-color:var(--orange)}
+.member .ico{font-size:1.6rem;margin-bottom:10px}
+.member h3{font-family:Anton;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:1.25rem}
+.member small{font-family:"Space Mono";color:var(--muted);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase}
+.member.wide{grid-column:1/-1}
+
+/* media */
+#media{background:var(--ink)}
+.media-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.poster{border-radius:6px;overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 25px 60px -15px rgba(0,0,0,.8);border:6px solid var(--cream)}
+.poster img{width:100%;height:100%;object-fit:cover}
+.coming{border:2px dashed rgba(243,227,204,.25);border-radius:6px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:36px;gap:14px;
+  background:radial-gradient(ellipse at 80% 20%,rgba(233,138,60,.15),transparent 60%)}
+.coming h3{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:clamp(2rem,5vw,3rem);line-height:1}
+.coming p{color:var(--muted)}
+.eq{display:flex;gap:5px;align-items:flex-end;height:42px}
+.eq i{width:8px;background:var(--orange);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.2s;background:var(--rust)}.eq i:nth-child(3){animation-delay:-.5s}.eq i:nth-child(4){animation-delay:-.7s;background:var(--burgundy)}.eq i:nth-child(5){animation-delay:-.35s}
+@keyframes eq{0%,100%{height:20%}50%{height:100%}}
+
+/* shows */
+#shows{background:linear-gradient(180deg,var(--ink),var(--black))}
+.shows-list{border-top:1px solid rgba(243,227,204,.15)}
+.show{display:grid;grid-template-columns:110px 1fr auto;gap:18px;align-items:center;padding:22px 4px;border-bottom:1px solid rgba(243,227,204,.15)}
+.show .date{font-family:Anton;font-size:1.5rem;text-transform:uppercase;line-height:1}
+.show .date small{display:block;font-family:"Space Mono";font-size:.7rem;color:var(--muted);letter-spacing:.15em}
+.show .where b{font-family:Anton;font-weight:400;font-size:1.25rem;text-transform:uppercase;letter-spacing:.03em;display:block}
+.show .where span{color:var(--muted);font-size:.92rem}
+.show.tba{grid-template-columns:1fr;text-align:center;padding:40px 10px}
+.show.tba b{font-family:Anton;font-weight:400;font-size:1.6rem;text-transform:uppercase}
+.show.tba p{color:var(--muted);margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.tag{font-family:"Space Mono";font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:30px;border:1px solid rgba(243,227,204,.25);color:var(--peach)}
+
+/* booking */
+#booking{background:var(--sunset);color:var(--black);overflow:hidden}
+#booking .label{color:var(--black)}
+#booking h2{color:var(--black)}
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.book-grid > div > p{font-size:1.1rem;margin-bottom:22px;max-width:420px}
+.socials{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.socials a{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"Space Mono";font-weight:700;font-size:.9rem;letter-spacing:.06em;
+  background:rgba(13,10,11,.88);color:var(--cream);padding:14px 18px;border-radius:4px;transition:transform .2s}
+.socials a:hover{transform:translateX(5px)}
+.socials svg{width:20px;height:20px;flex:none;fill:currentColor}
+form{background:var(--black);color:var(--cream);padding:28px;border-radius:6px;box-shadow:0 30px 70px -20px rgba(0,0,0,.6)}
+form h3{font-family:Anton;font-weight:400;text-transform:uppercase;font-size:1.6rem;margin-bottom:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-family:"Space Mono";font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+input,select,textarea{width:100%;margin-top:6px;background:var(--ink);border:1px solid rgba(243,227,204,.18);color:var(--cream);border-radius:4px;padding:12px;font:inherit;font-family:Archivo;font-size:16px;text-transform:none;letter-spacing:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange)}
+textarea{min-height:100px;resize:vertical}
+form .btn{width:100%;margin-top:6px}
+.form-note{font-size:.8rem;color:var(--muted);margin-top:10px;text-align:center}
+
+footer{background:var(--black);text-align:center;padding:50px 20px calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-family:"Space Mono";font-size:.75rem;letter-spacing:.12em}
+footer img{width:60px;border-radius:50%;margin:0 auto 14px}
+footer .hash{font-family:Anton;font-size:1.4rem;color:var(--orange);letter-spacing:.05em;margin-bottom:8px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* mobile */
+@media (max-width:780px){
+  .nav-links{position:fixed;inset:0;background:rgba(13,10,11,.97);flex-direction:column;justify-content:center;gap:28px;opacity:0;pointer-events:none;transition:opacity .25s}
+  .nav-links.open{opacity:1;pointer-events:auto}
+  .nav-links a{font-size:1.1rem}
+  .menu-toggle{display:block;position:relative;z-index:60}
+  .about-grid,.media-grid,.book-grid{grid-template-columns:1fr;gap:34px}
+  section{padding:80px 20px}
+  .show{grid-template-columns:80px 1fr}
+  .show .btn{grid-column:1/-1}
+  .row{grid-template-columns:1fr}
+  .poster{transform:rotate(-1deg)}
+  .morse{gap:3px}.morse i{height:4px}.morse i.d{width:4px}.morse i.l{width:11px}.morse i.s{width:7px}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="brand"><img src="assets/icon.png" alt="">Telegraph</a>
+  <button class="menu-toggle" id="menuBtn" aria-label="Menu">MENU</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#media">Media</a></li>
+    <li><a href="#shows">Shows</a></li>
+    <li><a href="#booking" class="btn sm">Book Us</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <img class="hero-logo" src="assets/logo.png" alt="Telegraph logo — a telegraph pole and wires against a sunset">
+    <div class="eyebrow">Bay Area Rock Band</div>
+    <h1>We're <em>Telegraph</em></h1>
+    <p class="lead">Loud guitars, familiar songs, and good energy. From parties to live events — we're ready to play.</p>
+    <div class="ctas">
+      <a href="#booking" class="btn">Book Us</a>
+      <a href="#about" class="btn ghost">Meet the Band</a>
+    </div>
+    <!-- "TELEGRAPH" in Morse code -->
+    <div class="morse" aria-hidden="true" id="morse"></div>
+  </div>
+  <div class="scroll-cue">SCROLL ↓</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Loud Guitars</span>★<span>Familiar Songs</span>★<span>Good Energy</span>★<span>#PutItOnThePub</span>★<span>Between Happy &amp; Punk</span>★
+  <span>Loud Guitars</span>★<span>Familiar Songs</span>★<span>Good Energy</span>★<span>#PutItOnThePub</span>★<span>Between Happy &amp; Punk</span>★
+</div></div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="label">Meet the Band</div>
+      <h2>Between happy<br>and punk.</h2>
+      <p><strong>We're Telegraph</strong> — a Bay Area rock band bringing loud guitars, familiar songs, and good energy.</p>
+      <p>The songs you know, played loud and played with a grin. Whether it's a backyard party, a pub night, or a full stage, we bring the energy and keep the room moving.</p>
+      <div class="vibe"><span>Happy</span><div class="vibe-bar"></div><span>Punk</span></div>
+    </div>
+    <div class="lineup reveal">
+      <div class="member"><div class="ico">🎤</div><h3>Vocals</h3><small>Front &amp; center</small></div>
+      <div class="member"><div class="ico">🎸</div><h3>Guitar</h3><small>Loud, on purpose</small></div>
+      <div class="member"><div class="ico">🎹</div><h3>Keys</h3><small>Synths &amp; hooks</small></div>
+      <div class="member"><div class="ico">🎸</div><h3>Bass</h3><small>Low end theory</small></div>
+      <div class="member wide"><div class="ico">🥁</div><h3>Drums</h3><small>The engine room</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="media">
+  <div class="wrap">
+    <div class="label reveal">Media</div>
+    <h2 class="reveal">Turn it up.</h2>
+    <div class="media-grid">
+      <div class="poster reveal"><img src="assets/poster.jpg" alt="Telegraph 'Meet the Band' poster with guitars, keys, drums and records" loading="lazy"></div>
+      <div class="coming reveal">
+        <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <h3>Music<br>coming soon.</h3>
+        <p>Live clips, photos, and rehearsal footage are on the way. Follow along so you don't miss the first drop.</p>
+        <a href="#booking" class="btn ghost sm">Follow Telegraph</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shows">
+  <div class="wrap">
+    <div class="label reveal">Shows</div>
+    <h2 class="reveal">Catch us live.</h2>
+    <div class="shows-list reveal" id="showsList"></div>
+    <div class="tags reveal">
+      <span class="tag">Parties</span><span class="tag">Pub nights</span><span class="tag">Private events</span><span class="tag">Festivals</span><span class="tag">Bay Area</span>
+    </div>
+  </div>
+</section>
+
+<section id="booking">
+  <div class="wrap book-grid">
+    <div class="reveal">
+      <div class="label">Booking</div>
+      <h2>Put it on<br>the pub.</h2>
+      <p>Planning a party, a pub night, or a live event? Tell us about it and we'll get back to you.</p>
+      <div class="socials" id="socials"></div>
+    </div>
+    <form class="reveal" id="bookForm">
+      <h3>Book Telegraph</h3>
+      <div class="row">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="row">
+        <label>Event type
+          <select name="type">
+            <option>Party</option><option>Pub / bar night</option><option>Private event</option><option>Festival / live event</option><option>Other</option>
+          </select>
+        </label>
+        <label>Date<input name="date" type="date"></label>
+      </div>
+      <label>Location<input name="location" placeholder="City / venue"></label>
+      <label>Tell us more<textarea name="details" placeholder="Crowd size, set length, vibe…"></textarea></label>
+      <button class="btn" type="submit">Send Inquiry</button>
+      <p class="form-note" id="formNote">Opens your email app with everything filled in.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/icon.png" alt="">
+  <div class="hash">#PUTITONTHEPUB 😎🤘</div>
+  <div>TELEGRAPH · BAY AREA, CA · © <span id="yr"></span></div>
+</footer>
+
+<script>
+/* ===== EDIT THESE ===== */
+const CONFIG = {
+  email: "",        // booking email, e.g. "booktelegraph@gmail.com"
+  instagram: "",    // handle without @, e.g. "weretelegraph"
+  tiktok: "",       // handle without @
+  youtube: ""       // full channel URL
+};
+/* Add shows here — they appear automatically. Leave empty for "Dates coming soon".
+   Example: { date:"2027-01-17", venue:"The Pub", city:"San Mateo, CA", link:"" } */
+const SHOWS = [];
+/* ====================== */
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// Morse: TELEGRAPH
+const code = {T:'-',E:'.',L:'.-..',G:'--.',R:'.-.',A:'.-',P:'.--.',H:'....'};
+const m = document.getElementById('morse');
+'TELEGRAPH'.split('').forEach((ch,i)=>{
+  if(i) m.insertAdjacentHTML('beforeend','<i class="s"></i>');
+  code[ch].split('').forEach(s=>m.insertAdjacentHTML('beforeend',`<i class="${s==='.'?'d':'l'}"></i>`));
+});
+
+// Nav
+const nav=document.getElementById('nav'), links=document.getElementById('navLinks'), mb=document.getElementById('menuBtn');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+mb.onclick=()=>{links.classList.toggle('open');mb.textContent=links.classList.contains('open')?'CLOSE':'MENU'};
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>{links.classList.remove('open');mb.textContent='MENU'});
+
+// Shows
+const list=document.getElementById('showsList');
+const today=new Date().toISOString().slice(0,10);
+const upcoming=SHOWS.filter(s=>s.date>=today).sort((a,b)=>a.date.localeCompare(b.date));
+if(!upcoming.length){
+  list.innerHTML='<div class="show tba"><div><b>Dates coming soon</b><p>Want us at your party or venue? Be the first date on the calendar.</p></div></div>';
+}else{
+  upcoming.forEach(s=>{
+    const d=new Date(s.date+'T12:00');
+    list.insertAdjacentHTML('beforeend',`<div class="show">
+      <div class="date">${d.toLocaleString('en-US',{month:'short'})} ${d.getDate()}<small>${d.toLocaleString('en-US',{weekday:'short'})}</small></div>
+      <div class="where"><b>${s.venue}</b><span>${s.city||''}</span></div>
+      ${s.link?`<a class="btn ghost sm" href="${s.link}" target="_blank" rel="noopener">Details</a>`:''}</div>`);
+  });
+}
+
+// Socials
+const icons={
+  ig:'<svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2.2c-2.7 0-3 0-4 .1-3.6.2-5.5 2.1-5.7 5.7-.1 1-.1 1.3-.1 4s0 3 .1 4c.2 3.6 2.1 5.5 5.7 5.7 1 .1 1.3.1 4 .1s3 0 4-.1c3.6-.2 5.5-2.1 5.7-5.7.1-1 .1-1.3.1-4s0-3-.1-4c-.2-3.6-2.1-5.5-5.7-5.7-1-.1-1.3-.1-4-.1z"/></svg>',
+  tt:'<svg viewBox="0 0 24 24"><path d="M19.6 6.7a4.8 4.8 0 0 1-3.8-4.2V2h-3.4v13.4a2.9 2.9 0 1 1-2-2.8V9.2a6.3 6.3 0 1 0 5.4 6.2V8.6a8.2 8.2 0 0 0 3.8 1.2V6.7z"/></svg>',
+  yt:'<svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9L15.5 12l-5.8 3.1z"/></svg>',
+  mail:'<svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg>'
+};
+const soc=document.getElementById('socials');
+if(CONFIG.instagram) soc.insertAdjacentHTML('beforeend',`<a href="https://instagram.com/${CONFIG.instagram}" target="_blank" rel="noopener">${icons.ig}@${CONFIG.instagram}</a>`);
+if(CONFIG.tiktok) soc.insertAdjacentHTML('beforeend',`<a href="https://tiktok.com/@${CONFIG.tiktok}" target="_blank" rel="noopener">${icons.tt}@${CONFIG.tiktok}</a>`);
+if(CONFIG.youtube) soc.insertAdjacentHTML('beforeend',`<a href="${CONFIG.youtube}" target="_blank" rel="noopener">${icons.yt}YouTube</a>`);
+if(CONFIG.email) soc.insertAdjacentHTML('beforeend',`<a href="mailto:${CONFIG.email}">${icons.mail}${CONFIG.email}</a>`);
+
+// Booking form -> mailto (or Instagram DM fallback)
+const form=document.getElementById('bookForm'), note=document.getElementById('formNote');
+if(!CONFIG.email && CONFIG.instagram) note.textContent='Or DM us on Instagram.';
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=Object.fromEntries(new FormData(form));
+  if(!CONFIG.email){
+    if(CONFIG.instagram){ open(`https://ig.me/m/${CONFIG.instagram}`,'_blank'); return; }
+    note.textContent='Booking email coming soon — check back shortly!'; return;
+  }
+  const subject=`Booking inquiry: ${f.type}${f.date?' on '+f.date:''}`;
+  const body=`Name: ${f.name}\nEmail: ${f.email}\nEvent: ${f.type}\nDate: ${f.date||'TBD'}\nLocation: ${f.location||'TBD'}\n\n${f.details||''}`;
+  location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
