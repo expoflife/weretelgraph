@@ -151,6 +151,9 @@ form .btn{width:100%;margin-top:6px}
 
 footer{background:var(--black);text-align:center;padding:50px 20px calc(40px + env(safe-area-inset-bottom));color:var(--muted);font-family:"Space Mono";font-size:.75rem;letter-spacing:.12em}
 footer img{width:60px;border-radius:50%;margin:0 auto 14px}
+footer .qr{display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;margin:6px auto 22px;background:var(--cream);padding:12px 12px 9px;border-radius:6px;transform:rotate(-2deg);box-shadow:0 12px 30px -10px rgba(233,138,60,.45)}
+footer .qr img{width:150px;height:150px;margin:0;border-radius:0;image-rendering:pixelated}
+footer .qr span{font-family:Anton;font-size:.95rem;letter-spacing:.1em;color:var(--black)}
 footer .hash{font-family:Anton;font-size:1.4rem;color:var(--orange);letter-spacing:.05em;margin-bottom:8px}
 
 /* reveal */
@@ -286,6 +289,7 @@ footer .hash{font-family:Anton;font-size:1.4rem;color:var(--orange);letter-spaci
 
 <footer>
   <img src="assets/icon.png" alt="">
+  <div class="qr"><img src="assets/qr.svg" alt="QR code for expoflife.github.io/weretelgraph"><span>SCAN TO SHARE</span></div>
   <div class="hash">#PUTITONTHEPUB 😎🤘</div>
   <div>TELEGRAPH · BAY AREA, CA · © <span id="yr"></span></div>
 </footer>
